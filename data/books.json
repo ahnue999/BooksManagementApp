@@ -1,13 +1,127 @@
-[ {
-  "ID" : 3,
-  "author" : "bluepouch",
-  "title" : "The Reverse of 1999"
-}, {
-  "ID" : 4,
-  "author" : "Nishio Isin",
-  "title" : "Zaregoto"
-}, {
-  "ID" : 5,
-  "author" : "Ishio Isin",
-  "title" : "Monogatari"
-} ]
+[
+  {
+    "ID": 1,
+    "author": "bluepouch",
+    "title": "The Reverse of 1999"
+  },
+  {
+    "ID": 2,
+    "author": "Nishio Isin",
+    "title": "Zaregoto"
+  },
+  {
+    "ID": 4,
+    "author": "Nishio Isin",
+    "title": "Monogatari"
+  },
+  {
+    "ID": 5,
+    "author": "Asato Asato",
+    "title": "Eighty Six"
+  },
+  {
+    "ID": 6,
+    "author": "Kouhei Kadono",
+    "title": "Boogiepop"
+  },
+  {
+    "ID": 8,
+    "author": "Paulo Coelho",
+    "title": "The Alchemist"
+  },
+  {
+    "ID": 9,
+    "author": "unknown",
+    "title": "Remembering The Kanji"
+  },
+  {
+    "ID": 10,
+    "author": "Fyodor Dostoevsky",
+    "title": "The Brothers Karmazov"
+  },
+  {
+    "ID": 11,
+    "author": "Fyodor Dostoevsky",
+    "title": "Crime and Punishment"
+  },
+  {
+    "ID": 12,
+    "author": "Martin Kleppmann",
+    "title": "Designing Data-Intensive Applications"
+  },
+  {
+    "ID": 13,
+    "author": "You Shiina",
+    "title": "Ascendance of a Bookworm"
+  },
+  {
+    "ID": 14,
+    "author": "Kinagusa",
+    "title": "Classroom of the Elite"
+  },
+  {
+    "ID": 15,
+    "author": "Isabel Briggs Myers",
+    "title": "Gifts differing"
+  },
+  {
+    "ID": 16,
+    "author": "Takibi Amamori",
+    "title": "Makeine"
+  },
+  {
+    "ID": 17,
+    "author": "Keishi Ayasato",
+    "title": "Fremd Torturchen"
+  },
+  {
+    "ID": 18,
+    "author": "よる",
+    "title": "また、同じ夢を見ていた"
+  },
+  {
+    "ID": 19,
+    "author": "無名",
+    "title": "お隣の天使"
+  },
+  {
+    "ID": 20,
+    "author": "J.K.Rowling",
+    "title": "Harry Potter and the philosopher stone"
+  },
+  {
+    "ID": 21,
+    "author": "J.K.Rowling",
+    "title": "Harry Potter and the Chamber of Secrets"
+  },
+  {
+    "ID": 22,
+    "author": "J.K.Rowling",
+    "title": "Harry Potter and the Prisoner of Azkaban"
+  },
+  {
+    "ID": 23,
+    "author": "J.K. Rowling",
+    "title": "Harry Potter and the Goblet of Fire"
+  },
+  {
+    "ID": 24,
+    "author": "J.K. Rowling",
+    "title": "Harry Potter and the Order of the Phoenix"
+  },
+  {
+    "ID": 25,
+    "author": "J.K. Rowling",
+    "title": "Harry Potter and the Half-Blood Prince"
+  },
+  {
+    "ID": 26,
+    "author": "J.K. Rowling",
+    "title": "Harry Potter and the Deathly Hallows"
+  },
+  {
+    "ID": 30,
+    "author": "Markus Zusac",
+    "title": "The Book Thief"
+  }
+]

@@ -8,6 +8,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
+import javax.swing.table.DefaultTableCellRenderer;
 
 import java.awt.*;
 import java.io.IOException;
@@ -22,6 +23,7 @@ public class MainWindow extends JFrame
 	private final JTable table;
 	private final JTextField searchField;
 	private final TableRowSorter<DefaultTableModel> sorter;
+	private final JLabel totalLabel;
 
 	public MainWindow(BookService service)
 	{
@@ -42,6 +44,7 @@ public class MainWindow extends JFrame
 
 		searchField = new JTextField(20);
 		searchField.setToolTipText("Search by title or author");
+		searchField.putClientProperty("JTextField.placeholderText", "Search...");
 
 		JButton addButton = new JButton("Add Book");
 
@@ -61,8 +64,9 @@ public class MainWindow extends JFrame
 			}
 		};
 
+
 		table = new JTable(tableModel);
-		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		table.setFont(new Font("SansSerif", Font.PLAIN, 15));
 		table.setRowHeight(28);
 
 		sorter = new TableRowSorter<>(tableModel);
@@ -79,48 +83,67 @@ public class MainWindow extends JFrame
 		buttonPanel.setBorder(BorderFactory.createEmptyBorder(5, 15, 15, 15));
 		buttonPanel.add(editButton);
 		buttonPanel.add(deleteButton);
-		add(buttonPanel, BorderLayout.SOUTH);
 
-		// FIX: each button gets its own action
+		totalLabel = new JLabel();
+		totalLabel.setFont(new Font("SansSerif", Font.PLAIN, 14));
+
+		JPanel bottomPanel = new JPanel(new BorderLayout());
+		bottomPanel.setBorder(BorderFactory.createEmptyBorder(5, 15, 15, 15));
+		buttonPanel.setBorder(null); // the border now lives on bottomPanel
+		bottomPanel.add(totalLabel, BorderLayout.WEST);
+		bottomPanel.add(buttonPanel, BorderLayout.EAST);
+
+		add(bottomPanel, BorderLayout.SOUTH);
+
 		addButton.addActionListener(e -> addBook());
 		editButton.addActionListener(e -> editBook());
 		deleteButton.addActionListener(e -> deleteBook());
 
+		table.getColumnModel().getColumn(0).setMinWidth(70);
+		table.getColumnModel().getColumn(0).setPreferredWidth(100);
+		table.getColumnModel().getColumn(0).setMaxWidth(120);
+
+		DefaultTableCellRenderer center = new DefaultTableCellRenderer();
+		center.setHorizontalAlignment(SwingConstants.CENTER);
+		table.getColumnModel().getColumn(0).setCellRenderer(center);
+		table.getColumnModel().getColumn(1).setCellRenderer(center);
+		table.getColumnModel().getColumn(2).setCellRenderer(center);
+
 		searchField.getDocument().addDocumentListener(new DocumentListener()
-		{
-			private void filter()
-			{
-				String text = searchField.getText().trim();
-				if (text.isEmpty())
 				{
-					sorter.setRowFilter(null);
-				}
-				else
-				{
-					// FIX: "(?i)" is the correct case-insensitive flag
-					sorter.setRowFilter(
-							RowFilter.regexFilter("(?i)" + Pattern.quote(text), 1, 2));
-				}
-			}
+					private void filter()
+					{
+						String text = searchField.getText().trim();
+						if (text.isEmpty())
+						{
+							sorter.setRowFilter(null);
+						}
+						else
+						{
+							//note to self, (?i): is the case-insensitive flag
+							sorter.setRowFilter(
+									RowFilter.regexFilter("(?i)" + Pattern.quote(text), 1, 2));
+						}
+					}
 
-			@Override
-			public void insertUpdate(DocumentEvent e)
-			{
-				filter();
-			}
+					@Override
+					public void insertUpdate(DocumentEvent e)
+					{
+						filter();
+					}
 
-			@Override
-			public void removeUpdate(DocumentEvent e)
-			{
-				filter();
-			}
+					@Override
+					public void removeUpdate(DocumentEvent e)
+					{
+						filter();
+					}
 
-			@Override
-			public void changedUpdate(DocumentEvent e)
-			{
-				filter();
-			}
-		});
+					@Override
+					public void changedUpdate(DocumentEvent e)
+					{
+						filter();
+					}
+				});
 
 		refreshTable();
 	}
@@ -137,6 +160,9 @@ public class MainWindow extends JFrame
 				book.getID(), book.getTitle(), book.getAuthor()
 			});
 		}
+
+
+		totalLabel.setText("Total books: " + books.size());
 	}
 
 	private String[] showBookDialog(Book book)
@@ -150,7 +176,6 @@ public class MainWindow extends JFrame
 			authorField.setText(book.getAuthor());
 		}
 
-		// FIX: JPanel and JLabel capitalization
 		JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
 
 		panel.add(new JLabel("Book title:"));
@@ -203,6 +228,15 @@ public class MainWindow extends JFrame
 		{
 			showError(ex);
 		}
+		catch (IllegalArgumentException ex)
+		{
+			JOptionPane.showMessageDialog(
+					this,
+					ex.getMessage(),
+					"Duplicate Book",
+					JOptionPane.WARNING_MESSAGE
+					);
+		}
 	}
 
 	private void editBook()
@@ -219,10 +253,10 @@ public class MainWindow extends JFrame
 		int id = (int) tableModel.getValueAt(modelRow, 0);
 
 		Book selectedBook = service.getAllBooks()
-				.stream()
-				.filter(book -> book.getID() == id)
-				.findFirst()
-				.orElse(null);
+			.stream()
+			.filter(book -> book.getID() == id)
+			.findFirst()
+			.orElse(null);
 
 		if (selectedBook == null)
 			return;
@@ -240,6 +274,15 @@ public class MainWindow extends JFrame
 		catch (IOException ex)
 		{
 			showError(ex);
+		}
+		catch (IllegalArgumentException ex)
+		{
+			JOptionPane.showMessageDialog(
+					this,
+					ex.getMessage(),
+					"Duplicate Book",
+					JOptionPane.WARNING_MESSAGE
+					);
 		}
 	}
 
