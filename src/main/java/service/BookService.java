@@ -39,6 +39,22 @@ public class BookService
 		return removed;
 	}
 
+	public boolean updateBook(int ID, String title, String author) throws IOException
+	{
+		for (Book book : books)
+		{
+			if (book.getID() == ID)
+			{
+				book.setTitle(title);
+				book.setAuthor(author);
+
+				storage.saveBooks(books);
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public ArrayList<Book> getAllBooks()
 	{
 		return new ArrayList<>(books);
