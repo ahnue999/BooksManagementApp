@@ -1,7 +1,8 @@
+import gui.MainWindow;
 import storage.BookStorage;
 import service.BookService;
+
 import javax.swing.SwingUtilities;
-import gui.MainWindow;
 
 public class Main {
 
@@ -11,7 +12,7 @@ public class Main {
         BookService service = new BookService(storage);
 
 		SwingUtilities.invokeLater(() -> {
-			MainWindow window = new MainWindow();
+			MainWindow window = new MainWindow(service);
 			window.setVisible(true);
 		});
     }

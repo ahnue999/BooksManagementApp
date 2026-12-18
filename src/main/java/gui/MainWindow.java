@@ -4,6 +4,8 @@ import model.Book;
 import service.BookService;
 
 import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
@@ -12,7 +14,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.regex.Pattern;
 
-public class MainWindow extends JFrame 
+public class MainWindow extends JFrame
 {
 	private final BookService service;
 
@@ -32,12 +34,11 @@ public class MainWindow extends JFrame
 		setLayout(new BorderLayout(10, 10));
 
 		JLabel title = new JLabel("Book Archive Management");
-
 		title.setFont(new Font("Arial", Font.BOLD, 24));
+
 		JPanel header = new JPanel(new BorderLayout(10, 10));
 		header.setBorder(BorderFactory.createEmptyBorder(15, 15, 5, 15));
 		header.add(title, BorderLayout.NORTH);
-
 
 		searchField = new JTextField(20);
 		searchField.setToolTipText("Search by title or author");
@@ -49,9 +50,7 @@ public class MainWindow extends JFrame
 		searchPanel.add(addButton, BorderLayout.EAST);
 
 		header.add(searchPanel, BorderLayout.SOUTH);
-
 		add(header, BorderLayout.NORTH);
-
 
 		tableModel = new DefaultTableModel(new String[]{"ID", "Title", "Author"}, 0)
 		{
@@ -70,8 +69,7 @@ public class MainWindow extends JFrame
 		table.setRowSorter(sorter);
 
 		JScrollPane scrollPane = new JScrollPane(table);
-		scrollPane.setBorder(BorderFactory.createEmptyBorder(0, 15, 0 ,15));
-
+		scrollPane.setBorder(BorderFactory.createEmptyBorder(0, 15, 0, 15));
 		add(scrollPane, BorderLayout.CENTER);
 
 		JButton editButton = new JButton("Edit Selected");
@@ -81,49 +79,49 @@ public class MainWindow extends JFrame
 		buttonPanel.setBorder(BorderFactory.createEmptyBorder(5, 15, 15, 15));
 		buttonPanel.add(editButton);
 		buttonPanel.add(deleteButton);
-
 		add(buttonPanel, BorderLayout.SOUTH);
 
+		// FIX: each button gets its own action
 		addButton.addActionListener(e -> addBook());
-		addButton.addActionListener(e -> editBook());
-		addButton.addActionListener(e -> deleteBook());
+		editButton.addActionListener(e -> editBook());
+		deleteButton.addActionListener(e -> deleteBook());
 
-		searchField.getDocument().addDocumentListener(
-				new javax.swing.event.DocumentListener()
+		searchField.getDocument().addDocumentListener(new DocumentListener()
+		{
+			private void filter()
+			{
+				String text = searchField.getText().trim();
+				if (text.isEmpty())
 				{
-					private void filter()
-					{
-						String text = searchField.getText().trim();
-						if (text.isEmpty())
-						{
-							sorter.setRowFilter(null);
-						}
-						else
-						{
-							sorter.setRowFilter(
-									RowFilter.regexFilter(
-										"?i" + Pattern.quote(text), 1, 2));
-						}
-					}
+					sorter.setRowFilter(null);
+				}
+				else
+				{
+					// FIX: "(?i)" is the correct case-insensitive flag
+					sorter.setRowFilter(
+							RowFilter.regexFilter("(?i)" + Pattern.quote(text), 1, 2));
+				}
+			}
 
-				@Override
-				public void insertUpdate(javax.swing.event.DocumentEvent e)
-				{
-					filter();
-				}
+			@Override
+			public void insertUpdate(DocumentEvent e)
+			{
+				filter();
+			}
 
-				@Override
-				public void removeUpdate(javax.swing.event.DocumentEvent e)
-				{
-					filter();
-				}
-				
-				@Override
-				public void changedUpdate(javax.swing.event.DocumentEvent e)
-				{
-					filter();
-				}
-				});
+			@Override
+			public void removeUpdate(DocumentEvent e)
+			{
+				filter();
+			}
+
+			@Override
+			public void changedUpdate(DocumentEvent e)
+			{
+				filter();
+			}
+		});
+
 		refreshTable();
 	}
 
@@ -132,7 +130,7 @@ public class MainWindow extends JFrame
 		tableModel.setRowCount(0);
 
 		List<Book> books = service.getAllBooks();
-		
+
 		for (Book book : books)
 		{
 			tableModel.addRow(new Object[]{
@@ -140,6 +138,7 @@ public class MainWindow extends JFrame
 			});
 		}
 	}
+
 	private String[] showBookDialog(Book book)
 	{
 		JTextField titleField = new JTextField(20);
@@ -151,21 +150,23 @@ public class MainWindow extends JFrame
 			authorField.setText(book.getAuthor());
 		}
 
-		JPanel panel = new Jpanel(new GridLayout(0, 1, 5, 5));
+		// FIX: JPanel and JLabel capitalization
+		JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
 
-		panel.add(new Jlabel("Book title:"));
+		panel.add(new JLabel("Book title:"));
 		panel.add(titleField);
 
-		panel.add(new Jlabel("Author:"));
+		panel.add(new JLabel("Author:"));
 		panel.add(authorField);
 
 		int result = JOptionPane.showConfirmDialog(
 				this,
 				panel,
-				book == null? "Add Book" : "Edit Book",
+				book == null ? "Add Book" : "Edit Book",
 				JOptionPane.OK_CANCEL_OPTION,
 				JOptionPane.PLAIN_MESSAGE
 				);
+
 		if (result != JOptionPane.OK_OPTION)
 			return null;
 
@@ -182,8 +183,10 @@ public class MainWindow extends JFrame
 					);
 			return null;
 		}
+
 		return new String[]{title, author};
 	}
+
 	private void addBook()
 	{
 		String[] data = showBookDialog(null);
@@ -208,10 +211,7 @@ public class MainWindow extends JFrame
 
 		if (selectedRow == -1)
 		{
-			JOptionPane.showMessageDialog(
-					this,
-					"Please select a book first."
-					);
+			JOptionPane.showMessageDialog(this, "Please select a book first.");
 			return;
 		}
 
@@ -219,8 +219,10 @@ public class MainWindow extends JFrame
 		int id = (int) tableModel.getValueAt(modelRow, 0);
 
 		Book selectedBook = service.getAllBooks()
-			.stream().filter(book -> book.getID() == id)
-			.findFirst().orElse(null);
+				.stream()
+				.filter(book -> book.getID() == id)
+				.findFirst()
+				.orElse(null);
 
 		if (selectedBook == null)
 			return;
@@ -247,11 +249,10 @@ public class MainWindow extends JFrame
 
 		if (selectedRow == -1)
 		{
-			JOptionPane.showMessageDialog(
-					this, "Please select a book first."
-					);
+			JOptionPane.showMessageDialog(this, "Please select a book first.");
 			return;
 		}
+
 		int modelRow = table.convertRowIndexToModel(selectedRow);
 		int id = (int) tableModel.getValueAt(modelRow, 0);
 
@@ -269,7 +270,7 @@ public class MainWindow extends JFrame
 			service.deleteBook(id);
 			refreshTable();
 		}
-		catch(IOException ex)
+		catch (IOException ex)
 		{
 			showError(ex);
 		}

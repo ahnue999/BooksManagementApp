@@ -1,12 +1,4 @@
 [ {
-  "ID" : 1,
-  "author" : "J.R.R. Tolkien",
-  "title" : "The Hobbit"
-}, {
-  "ID" : 2,
-  "author" : "Nagatsuki Tappei",
-  "title" : "ReZero"
-}, {
   "ID" : 3,
   "author" : "bluepouch",
   "title" : "The Reverse of 1999"
@@ -16,22 +8,6 @@
   "title" : "Zaregoto"
 }, {
   "ID" : 5,
-  "author" : "J.R.R. Tolkien",
-  "title" : "The Hobbit"
-}, {
-  "ID" : 6,
-  "author" : "Nagatsuki Tappei",
-  "title" : "ReZero"
-}, {
-  "ID" : 7,
-  "author" : "bluepouch",
-  "title" : "The Reverse of 1999"
-}, {
-  "ID" : 8,
-  "author" : "Nishio Isin",
-  "title" : "Zaregoto"
-}, {
-  "ID" : 9,
-  "author" : "J.R.R. Tolkien",
-  "title" : "The Hobbit"
+  "author" : "Ishio Isin",
+  "title" : "Monogatari"
 } ]
